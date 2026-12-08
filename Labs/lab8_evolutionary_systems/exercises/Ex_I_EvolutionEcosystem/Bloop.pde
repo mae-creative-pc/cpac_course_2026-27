@@ -23,17 +23,17 @@ class Bloop {
   
 
   // Create a "bloop" creature
-  Bloop(PVector l, DNA dna_) { 
+  Bloop(PVector l) { 
     position = l.get();
     health = 100; //FILL THE CODE
     xoff = random(1000);
     yoff = random(1000);
-    dna = dna_; //UNCOMMENT
+    //dna = dna_; //UNCOMMENT
     // Gene 0 determines maxspeed and r
     // The bigger the bloop, the slower it is
-    maxspeed = map(dna.genes[0], 0, 1, 30, 0);
-    r = map(dna.genes[0],0, 1, 0, 100);
-       
+    maxspeed = 5;
+    r = 10;
+    
   }
 
   void run() {
@@ -53,24 +53,25 @@ class Bloop {
       // If we are, juice up our strength!
       if (d < r/2) {
         // FILL THE CODE: increase health by 100
-        health+=100;
+
         
         // FILL THE CODE: remove the food element from the world
         // HINT: you can remove elements from an ArrayList using 
-        food.remove(i);
+        // .remove(idx)
+
       
         // SONIFICATION: we are going to deal with it at the end
-        OscMessage msg = new OscMessage("/synth_control");
+        //OscMessage msg = new OscMessage("/synth_control");
         
         // map idx of the scale
-        msg.add(int(map(dna.genes[0],0,1,0,7)));
+        //msg.add(/*FILL THE CODE*/);
         
         // map reverb mix
-        msg.add(dna.genes[0]);
+        //msg.add(/*FILL THE CODE*/);
         // map reverb room
-        msg.add(dna.genes[0]);
+        //msg.add(/*FILL THE CODE*/);
         
-        oscP5.send(msg, location);
+        // oscP5.send(msg, location);
             
       }
     }
@@ -78,23 +79,25 @@ class Bloop {
   // 
 
   //FILL THE CODE (UNCOMMENT before)
-
+  /*
   // At any moment there is a teeny, tiny chance a bloop will reproduce
   Bloop reproduce() {
     // asexual reproduction
-    if (random(1) < 0.0005) {
+    if (// FILL THE CODE) {
       
       // Child is exact copy of single parent
-      DNA childDNA = dna.copy();
+      DNA childDNA = // FILL THE CODE
       
       // Child DNA can mutate
-      childDNA.mutate(0.01);
+      // FILL THE CODE
+      
       return new Bloop(position, childDNA);
     } 
     else {
       return null;
     }
   }
+  */
   
 
   // Method to update position
@@ -109,8 +112,8 @@ class Bloop {
     position.add(velocity);
     // Death always looming
     // FILL THE CODE -> decrease health by 0.2 or 0.1
-    health -=0.2;
-}
+    //FILL THE CODE
+  }
 
   // Wraparound
   void borders() {
@@ -123,8 +126,8 @@ class Bloop {
   // Method to display
   void display() {
     ellipseMode(CENTER);
-    stroke(0, health);
-    fill(0, health);
+    // ... //FILL THE CODE
+    // ... //FILL THE CODE
     ellipse(position.x, position.y, r, r);
   }
 
